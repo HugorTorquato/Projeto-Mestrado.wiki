@@ -1,6 +1,9 @@
 # Definição do que foi feito
-Foi usado a lib 2to3, que no caso só pediu para colocar o caminho do script e depois o caminho dos arquivos .py que estavam na versão 2
+Foi usado a lib 2to3, que no caso só pediu para colocar o caminho do script e depois o caminho dos arquivos .py que estavam na versão 2. Lembrar do "-w" para reescrever os arquivos.
+
 Segue o link:https://www.youtube.com/watch?v=8qxKYnAsNuU
+
+Comando : python <Caminho para o script 2to3.py> -w <Pasta para ser convertida>
 
 # Resultado do cmd
 
