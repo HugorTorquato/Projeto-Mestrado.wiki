@@ -17,3 +17,8 @@ https://docs.sqlalchemy.org/en/14/core/tutorial.html
 
 
 # Implementação
+
+## Engine de conexão
+Essa engine é usada para todo tipo de comunicação entre o python e o DB. A definição é feito conforme o comando seguinte.
+`    engine = sql.create_engine( 'mssql+pyodbc://LAPTOP-5R3FI4O0\SQLEXPRESS/DB_Rede_3?driver=ODBC Driver 17 for SQL Server').connect()`
+Importante mencionar que tem de ser feita a liberação da porta que será utilizada no firewall do computador, no caso para a porta 1433. Permitir o acesso pelo Pycharm, IDE utilizada. Configurar o usuário no SQL, no caso foi escolhido o SA.
