@@ -15,6 +15,9 @@ Configurar o usuário SA e permitir o acesso por ele
 ## Fonte para utilização do sqlalchemy
 https://docs.sqlalchemy.org/en/14/core/tutorial.html
 
+## Chart do banco
+https://lucid.app/lucidchart/2aa8dd99-5fb1-4d2c-bfd6-c8558ab9d506/edit?beaconFlowId=789AE337E0FE35AF&page=0_0#
+
 
 # Implementação
 
