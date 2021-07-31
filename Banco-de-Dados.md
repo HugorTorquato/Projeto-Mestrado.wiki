@@ -6,7 +6,7 @@ O banco de dados do sistema será utilizado para concentrar e armazenar os dados
 
 ## Configurações para funcionar
 
-### Instalação do SQL
+### Instalação do SQL + Tutorial
 https://www.youtube.com/watch?v=rX2I7OjLqWE&ab_channel=DevAprender
 
 ### Liberação de porta no firewall
