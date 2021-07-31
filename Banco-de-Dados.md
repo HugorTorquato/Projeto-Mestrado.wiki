@@ -65,7 +65,7 @@ O processo de definição da tabela ocorre no arquivo DB_Rede.py, na função Re
 
 Fazer ap rimeira definição do dataframe local para armazenar os dados. Criar no arquivo Definitions.py e adicionar as colunas que vão ser utilizadas na tabela do sql. A observação é que não necessita adicionar a coluna da primary key, ela é adicionada automaticamente pelo SQL.
 
-De preferência no arquivo DB_Rede, Criar uma função com nome "Save_<TABLE>_Data" e adicionar a lógica armazenamento dos dados no DF_<TABLE>, que é armazenado local.
+De preferência no arquivo DB_Rede, Criar uma função com nome "Save_\<TABLE\>_Data" e adicionar a lógica armazenamento dos dados no DF_\<TABLE\>, que é armazenado local.
 
 Para mandar os dados para o SQL, basta acrescentar o comando .to_sql no dataframe e adiconar as devidas configurações como pode ser observado na função Save_Data no arquivo DB_Rede.py
 
