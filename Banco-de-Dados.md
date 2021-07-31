@@ -6,6 +6,9 @@ O banco de dados do sistema será utilizado para concentrar e armazenar os dados
 
 ## Configurações para funcionar
 
+### Instalação do SQL
+https://www.youtube.com/watch?v=rX2I7OjLqWE&ab_channel=DevAprender
+
 ### Liberação de porta no firewall
 https://www.secullum.com.br/pt/canal-cliente/perguntas/572#:~:text=Para%20abrir%20a%20configura%C3%A7%C3%B5es%20do,acima%20e%20configure%20a%20libera%C3%A7%C3%A3o.
 
