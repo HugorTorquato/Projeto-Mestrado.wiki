@@ -31,4 +31,36 @@ Essa engine é usada para todo tipo de comunicação entre o python e o DB. A de
 
 Importante mencionar que tem de ser feita a liberação da porta que será utilizada no firewall do computador, no caso para a porta 1433. Permitir o acesso pelo Pycharm, IDE utilizada. Configurar o usuário no SQL, no caso foi escolhido o SA.
 
-##Procedimento Para criar tabela
+## Procedimento Para criar tabela
+
+### Definição da Tabela
+
+Em cada simulação as tabelas anteriores vão ser deletadas e criadas novamente. Essa lógica foi feita para não causar problemas de memoria já que a aplicação funciona em ambiente local.
+
+O processo de definição da tabela ocorre no arquivo DB_Rede.py, na função Refresh_Or_Create_Tables. Em um primero momento é definido o nome da tabela, nesse caso (GD), depois é feita uma consulta no banco de dados para saber se a mesma já existe ou não. Caso não, uma nova tabela com o nome escolhido será criada e a definição das colunas segue o modelo apresentado. Caso exista, o código irá apenas limpar os dados que estão contidos na tabela e iniciar a próxima simulação. 
+
+**Importante lembrar que este procedimento acontece apeas quando a simulação é iniciada**
+
+`    DB = 'GD'
+    if len(pd.read_sql(
+            'SELECT TABLE_NAME '
+            'FROM INFORMATION_SCHEMA.TABLES '
+            'WHERE TABLE_NAME = \'' + DB + '\'', engine)) == 0:
+        print('Create')
+        GD = sql.Table(str(DB), metadata,
+                       sql.Column('Nome_ID', sql.Integer, primary_key=True),
+                       sql.Column('Simulation', None, sql.ForeignKey('General.Simulation')),
+                       sql.Column('Name', sql.String),
+                       sql.Column('Bus', sql.String),
+                       sql.Column('kW', sql.Float),#sql.DECIMAL(12, 6)
+                       sql.Column('kvar', sql.Float),
+                       sql.Column('Phases', sql.String),
+                       sql.Column('LoadShape', sql.String) #sql.ForeignKey('LoadShape.Name')
+                        )
+    else:
+        engine.execute('DBCC CHECKIDENT(\'' + DB + '\', RESEED, 0)') # Redefine a PK para começar do zero novamente
+        engine.execute('DELETE FROM ' + str(DB))`
+
+### Criação do Dataframe e preenchimento dos dados
+
+### Salvar os Dados no Banco
