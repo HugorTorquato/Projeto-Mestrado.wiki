@@ -53,7 +53,7 @@ O processo de definição da tabela ocorre no arquivo DB_Rede.py, na função Re
                        sql.Column('Name', sql.String),
                        sql.Column('Bus', sql.String),
                        sql.Column('kW', sql.Float),#sql.DECIMAL(12, 6)
-                       sql.Column('kvar', sql.Float),
+                       sql.Column('kva``r', sql.Float),
                        sql.Column('Phases', sql.String),
                        sql.Column('LoadShape', sql.String) #sql.ForeignKey('LoadShape.Name')
                         )
@@ -61,6 +61,11 @@ O processo de definição da tabela ocorre no arquivo DB_Rede.py, na função Re
         engine.execute('DBCC CHECKIDENT(\'' + DB + '\', RESEED, 0)') # Redefine a PK para começar do zero novamente
         engine.execute('DELETE FROM ' + str(DB))`
 
-### Criação do Dataframe e preenchimento dos dados
+### Estrutura para definição, coleta e transferência dos dados
 
-### Salvar os Dados no Banco
+Fazer ap rimeira definição do dataframe local para armazenar os dados. Criar no arquivo Definitions.py e adicionar as colunas que vão ser utilizadas na tabela do sql. A observação é que não necessita adicionar a coluna da primary key, ela é adicionada automaticamente pelo SQL.
+
+De preferência no arquivo DB_Rede, Criar uma função com nome "Save_<TABLE>_Data" e adicionar a lógica armazenamento dos dados no DF_<TABLE>, que é armazenado local.
+
+Para mandar os dados para o SQL, basta acrescentar o comando .to_sql no dataframe e adiconar as devidas configurações como pode ser observado na função Save_Data no arquivo DB_Rede.py
+
