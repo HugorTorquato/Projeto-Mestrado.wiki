@@ -69,3 +69,6 @@ De preferência no arquivo DB_Rede, Criar uma função com nome "Save_\<TABLE\>_
 
 Para mandar os dados para o SQL, basta acrescentar o comando .to_sql no dataframe e adiconar as devidas configurações como pode ser observado na função Save_Data no arquivo DB_Rede.py
 
+### Diagrama do Banco de Dados 
+https://app.diagrams.net/#G1YkNXAov_OSIrA1XemrWqc4aEcvHIn4R6
+
